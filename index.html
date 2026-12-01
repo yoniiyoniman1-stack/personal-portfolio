@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yohannes | Computer Science student and web developer</title>
+  <meta name="description" content="Portfolio of Yohannes, a Computer Science student at Jimma University building responsive websites and web apps." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="layout">
+    <header class="side">
+      <img class="portrait" src="profile.jpg" alt="Portrait of Yohannes" width="112" height="112" onerror="this.remove()" />
+      <h1>Yohannes</h1>
+      <p class="role">Computer Science student at Jimma University, Agaro Campus. I build responsive websites and web apps.</p>
+      <nav aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <p class="links">
+        <a data-link="github" href="#">GitHub</a>
+        <a data-link="linkedin" href="#">LinkedIn</a>
+        <a data-link="instagram" href="#">Instagram</a>
+      </p>
+    </header>
+
+    <main id="main">
+      <section id="about">
+        <h2>About</h2>
+        <p class="lead">I’m studying Computer Science in Agaro, in Ethiopia’s coffee country, and I like turning an idea into a page someone can use.</p>
+        <p>My focus is the web: clean layouts, fast pages and code I can explain. Alongside that I study algorithms, data structures, databases and networks. I’m open to internships and collaborations.</p>
+      </section>
+
+      <section id="skills">
+        <h2>Skills</h2>
+        <dl class="skills">
+          <div><dt>Frontend</dt><dd>HTML, CSS, JavaScript</dd></div>
+          <div><dt>Programming</dt><dd>C++, Java</dd></div>
+          <div><dt>Data and tools</dt><dd>Databases, Git, GitHub</dd></div>
+          <div><dt>Learning now</dt><dd>TypeScript, Tailwind CSS, Node.js, Next.js</dd></div>
+        </dl>
+      </section>
+
+      <section id="projects">
+        <h2>Projects</h2>
+        <p class="hint">Select a project to read more.</p>
+        <details class="project" data-project="portfolio" open>
+          <summary><span class="title">Personal Portfolio</span><span class="tags">HTML, CSS, JavaScript</span></summary>
+          <div class="body">
+            <p>The site you’re on. It adapts to phones and laptops, follows your light or dark setting and has a contact form that works without a backend.</p>
+            <p class="actions"></p>
+          </div>
+        </details>
+        <details class="project" data-project="sms">
+          <summary><span class="title">Student Management System</span><span class="tags">JavaScript, Database, HTML</span></summary>
+          <div class="body">
+            <p>Keeps student records and academic information in one place, so staff can add, find and update entries quickly.</p>
+            <p class="actions"></p>
+          </div>
+        </details>
+        <details class="project" data-project="shop">
+          <summary><span class="title">Online Shopping Website</span><span class="tags">HTML, CSS, JavaScript</span></summary>
+          <div class="body">
+            <p>A shop front where visitors browse products and add them to a cart, built to practise state and layout.</p>
+            <p class="actions"></p>
+          </div>
+        </details>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>Have an internship, project or question? Send a message or write to <button type="button" class="copy" id="copy" title="Copy email address"></button>.</p>
+        <form id="form" novalidate>
+          <label>Name <input name="name" autocomplete="name" required /></label>
+          <label>Email <input name="email" type="email" autocomplete="email" required /></label>
+          <label>Message <textarea name="message" rows="5" required></textarea></label>
+          <button type="submit">Send message</button>
+          <p class="status" id="status" role="status"></p>
+        </form>
+      </section>
+      <footer>© <span id="year"></span> Yohannes</footer>
+    </main>
+  </div>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

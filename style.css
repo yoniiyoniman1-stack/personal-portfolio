@@ -1,0 +1,81 @@
+:root {
+  --bg: #e9eee3; --ink: #14281c; --muted: #4a5d50; --line: #c5cfbf;
+  --cherry: #b3261e; --panel: #f6f8f2; --focus: #1d5fd1;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #101c15; --ink: #e8efe4; --muted: #a3b5a8; --line: #2a3d31;
+    --cherry: #ff7a6b; --panel: #172a20; --focus: #8db4ff; color-scheme: dark; }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 1.0625rem/1.65 "Hanken Grotesk", system-ui, sans-serif; }
+a { color: inherit; text-decoration-color: var(--cherry); text-underline-offset: 3px; }
+a:hover { color: var(--cherry); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+.skip { position: absolute; left: -999px; background: var(--ink); color: var(--bg); padding: .5rem 1rem; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 10; }
+
+.layout { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem;
+  display: grid; grid-template-columns: 330px 1fr; gap: 4rem; }
+.side { position: sticky; top: 0; align-self: start; height: 100vh;
+  display: flex; flex-direction: column; justify-content: center; gap: 1.25rem; padding: 2rem 0; }
+.portrait { width: 112px; height: 112px; border-radius: 50%; object-fit: cover;
+  border: 3px solid var(--cherry); }
+h1, h2 { font-family: "Bricolage Grotesque", system-ui, sans-serif; line-height: 1; margin: 0; }
+h1 { font-size: clamp(3.4rem, 7vw, 5rem); font-weight: 800; letter-spacing: -0.03em; }
+h2 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 1.25rem; }
+.role { margin: 0; color: var(--muted); max-width: 30ch; }
+nav { display: flex; flex-direction: column; gap: .35rem; font-weight: 600; }
+nav a { text-decoration: none; width: fit-content; border-bottom: 2px solid transparent; }
+nav a:hover, nav a.active { border-color: var(--cherry); color: var(--ink); }
+.links { display: flex; gap: 1.25rem; margin: 0; font-size: .95rem; color: var(--muted); }
+
+main { padding: 5rem 0 3rem; max-width: 62ch; }
+section { padding-bottom: 4.5rem; }
+.lead { font-size: 1.5rem; line-height: 1.4; font-weight: 500; }
+.hint { color: var(--muted); font-size: .95rem; margin: -.5rem 0 1rem; }
+
+.skills { margin: 0; }
+.skills div { display: grid; grid-template-columns: 10rem 1fr; gap: 1rem;
+  padding: .9rem 0; border-top: 1px solid var(--line); }
+.skills div:last-child { border-bottom: 1px solid var(--line); }
+dt { font-weight: 600; } dd { margin: 0; color: var(--muted); }
+
+.project { border-top: 1px solid var(--line); }
+.project:last-of-type { border-bottom: 1px solid var(--line); }
+summary { list-style: none; cursor: pointer; padding: 1.1rem 2rem 1.1rem 0; position: relative;
+  display: flex; flex-direction: column; gap: .2rem; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; position: absolute; right: 0; top: 1rem; font-size: 1.6rem;
+  color: var(--cherry); transition: transform .2s; }
+details[open] summary::after { transform: rotate(45deg); }
+.title { font: 800 1.5rem/1.2 "Bricolage Grotesque", sans-serif; }
+summary:hover .title { color: var(--cherry); }
+.tags { color: var(--muted); font-size: .9rem; }
+.body { padding: 0 0 1.4rem; }
+.body p { margin: 0 0 .8rem; }
+.actions { display: flex; gap: 1.25rem; font-weight: 600; }
+
+form { display: grid; gap: 1rem; margin-top: 1.5rem; }
+label { display: grid; gap: .3rem; font-weight: 600; font-size: .95rem; }
+input, textarea { font: inherit; color: inherit; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 8px; padding: .7rem .85rem; }
+input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--cherry); }
+form button { justify-self: start; font: 600 1rem "Hanken Grotesk", sans-serif; cursor: pointer;
+  background: var(--ink); color: var(--bg); border: 0; border-radius: 8px; padding: .75rem 1.4rem; }
+form button:hover { background: var(--cherry); color: #fff; }
+.copy { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; color: inherit;
+  text-decoration: underline var(--cherry); text-underline-offset: 3px; }
+.status { margin: 0; min-height: 1.5em; font-size: .95rem; }
+footer { color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; gap: 0; }
+  .side { position: static; height: auto; padding: 3rem 0 1rem; }
+  nav { flex-direction: row; flex-wrap: wrap; gap: .5rem 1.25rem; }
+  main { padding-top: 2rem; }
+  .skills div { grid-template-columns: 1fr; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
